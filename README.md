@@ -411,16 +411,16 @@ replaced, on 2026-12-19, an older version made from Cell Ranger v9 data (1,165 a
 
 | Panel | What it shows | Input |
 |---|---|---|
-| A | Proportional Venn (Euler) diagrams of multiplets called by Xengsort and by 10x Cell Ranger. Upper row: 10x benchmark datasets 5k_hgmm_3p_nextgem, 10k_hgmm_3p_gemx, hgmm_6k, hgmm_12k. Lower row: PDX datasets VCU-BC-037_110509, VCU-BC-043_110216, VCU-BC-074_1929, VCU-PC-065_1815, VCU-PC-067_1823 | `data/xengsort_vs_10x_barcode_calls.csv` (`call_xengsort`, `call_10x`) |
+| A | Proportional Venn (Euler) diagrams of multiplets called by Xengsort and by 10x Cell Ranger. Upper row: 10x benchmark datasets 5k_hgmm_3p_nextgem, 10k_hgmm_3p_gemx, hgmm_6k, hgmm_12k. Lower row: PDX datasets VCU-BC-037_110509, VCU-CO-063_1805, VCU-BC-074_1929, VCU-PC-065_1815, VCU-PC-067_1823 | `data/xengsort_vs_10x_barcode_calls.csv` (`call_xengsort`, `call_10x`) |
 | B | Percent plots for the same nine datasets: total reads (human + mouse) vs percent mouse for every barcode in the 10x `gem_classification.csv`; Xengsort multiplets in red, all other barcodes grey ("Singlets") | same (`GRCh38`, `GRCm39`, `call_xengsort`) |
 
 **Data.**
-- `xengsort_vs_10x_barcode_calls.csv` (4.7 MB, 81,047 rows): one row per barcode in the Cell Ranger
+- `xengsort_vs_10x_barcode_calls.csv` (4.5 MB, 78,546 rows): one row per barcode in the Cell Ranger
   `gem_classification.csv` of each dataset (barnyard run, combined GRCh38 + GRCm39 reference). Columns:
   `dataset`, `barcode`, `GRCh38` and `GRCm39` (human and mouse counts per barcode from
   `gem_classification.csv`), `call_10x` (Cell Ranger call: GRCh38, GRCm39 or Multiplet), `call_xengsort`
   (GRCh38 = a cell only in the graft run, GRCm39 = only in the host run, Multiplet = in both, empty = in
-  neither Xengsort run; 553 barcodes). Every Xengsort multiplet is among these barcodes. For
+  neither Xengsort run; 497 barcodes). Every Xengsort multiplet is among these barcodes. For
   5k_hgmm_3p_nextgem and 10k_hgmm_3p_gemx both sequencing libraries (gex1 and gex2) were combined, so their
   10x multiplet counts (110 and 256) are higher than in Table 1.
   <!-- Original data: multipletR.dev repository, data/ folder (git-ignored, ~12 GB). For each dataset <ds>:
@@ -433,6 +433,11 @@ replaced, on 2026-12-19, an older version made from Cell Ranger v9 data (1,165 a
        reads (GRCh38-2024-A) and the host reads (GRCm39-2024-A); Cell Ranger 10.0.0 per xengsort_config.sh. The table was
        merged with the data-loading code of Mikhail/06_Xengsort_figure.Rmd, lines 65-97 (Read10X, setdiff/intersect of
        graft and host barcodes), and exported for this repository on 2026-12-19. -->
+  <!-- 2026-12-19: the PDX dataset VCU-BC-043_110216 was replaced by VCU-CO-063_1805, as in the published figure
+       (one of the nine datasets of the paper). Its rows were built with the same rule (graft only = GRCh38, host only =
+       GRCm39, both = Multiplet, neither = empty) from the gem_classification.csv and graft/host barcode lists in
+       GB Effort June 1 2026/Figure_S3_CO063_Dec17/xengsort_S3/ (outside the repository); the same rule applied to the
+       BC-043 files there reproduces the previous BC-043 rows exactly. CO-063: 112 Xengsort only, 117 both, 8 10x only. -->
 
 **Missing.** Nothing needed for plotting. The panel letters "A" and "B" were added in Inkscape (the
 script draws the "Panel A: ..." and "Panel B: ..." titles that also appear in the published figure).
