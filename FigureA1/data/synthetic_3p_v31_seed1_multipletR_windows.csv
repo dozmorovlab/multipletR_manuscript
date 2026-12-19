@@ -1,0 +1,7 @@
+"dataset","window","pct_mouse_low","pct_mouse_high","total_umi_low","total_umi_high","droplets_inside"
+"3p_v31_hm5_sh50_n10000_thin_seed1","start",30,70,3044,46756,264
+"3p_v31_hm5_sh50_n10000_thin_seed1","final",16,84,78,46756,440
+"3p_v31_hm20_sh50_n10000_thin_seed1","start",30,70,3274,44435,1138
+"3p_v31_hm20_sh50_n10000_thin_seed1","final",14,87,54,44435,1846
+"3p_v31_hm5_sh95_n10000_thin_seed1","start",30,70,3926.75,46756,252
+"3p_v31_hm5_sh95_n10000_thin_seed1","final",15,86,427,46756,446

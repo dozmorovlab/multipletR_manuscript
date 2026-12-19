@@ -20,6 +20,7 @@ multipletR_manuscript/
 ├── Figure1/ ... Figure4/          main figures
 ├── FigureS1/ ... FigureS11/       Supplementary Figures S1-S11
 ├── FigureA1/ ... FigureA3/        Appendix Figures A1-A3 (Supplementary Appendix A)
+├── data_export/                   scripts that exported the S2, S8 and Appendix A inputs from the analysis outputs
 └── SupplementaryTables/           Supplementary Tables S1-S9, S14 and the Appendix A and C tables
 ```
 
@@ -57,9 +58,8 @@ for f in Figure*/plot_*.R SupplementaryTables/render_*.R; do Rscript "$f"; done
 ```
 
 The scripts find the repository root by looking for `multipletR_manuscript.Rproj` above the working
-directory, so they can be run from any folder inside the repository. Five scripts stop with a message
-that names the missing input (Supplementary Figure S8; Appendix Figures A1 C, A2, A3), and the Figure S2
-script draws only panel C; see the sections of those figures.
+directory, so they can be run from any folder inside the repository. All included scripts run on the
+included data. Supplementary Figures S1 and S4–S7 have no plotting script yet; see their sections.
 
 ## Overview: main figures
 
@@ -88,14 +88,14 @@ included but an input could not be found; **code missing** = no plotting code wa
 | Figure | Panels | Script | Input | Output (`<folder>/output/`) | Status |
 |---|---|---|---|---|---|
 | S1 | all | none | `FigureS2/data/*_GRCm39_barcode_reads_and_calls.csv`, Table S7 | — | code missing |
-| S2 | A, B | `plot_figureS2_percent_mouse_by_method.R` | `VCU-PC-065_{mm10,GRCm39}_barcode_reads_and_calls.csv`, `VCU-PC-065_{mm10,GRCm39}_demuxafy_solo_calls.csv` | `FigureS2A_VCU-PC-065_mm10_six_methods.*`, `FigureS2B_VCU-PC-065_GRCm39_six_methods.*`, `Figure_S2.*` | data missing (Demuxafy/Solo calls) |
+| S2 | A, B | `plot_figureS2_percent_mouse_by_method.R` | `VCU-PC-065_{mm10,GRCm39}_barcode_reads_and_calls.csv`, `VCU-PC-065_{mm10,GRCm39}_demuxafy_solo_calls.csv` | `FigureS2A_VCU-PC-065_mm10_six_methods.*`, `FigureS2B_VCU-PC-065_GRCm39_six_methods.*`, `Figure_S2.*` | reproduced |
 | S2 | C | same | `<dataset>_GRCm39_barcode_reads_and_calls.csv` (8 datasets) | `FigureS2C_scrublet_GRCm39_eight_datasets.*` | reproduced |
 | S3 | A, B | `plot_figureS3_xengsort_vs_10x.R` | `xengsort_vs_10x_barcode_calls.csv` | `Figure_S3.png`, `.svg` | reproduced |
 | S4 | — | none | `Figure2/data/` | — | code missing |
 | S5 | all | none | per-step trace (missing), Tables S7, S9 | — | code and data missing |
 | S6 | all | none | `FigureS2/data/`, Tables S7, S9 | — | code missing |
 | S7 | A, B | none | `Figure3/output/Figure_3_metrics.csv` | — | code missing |
-| S8 | A, B | `plot_figureS8_umap_multiplets.R` | `<dataset>_GRCm39_multiplet_calls.csv` (9), `<dataset>_GRCm39_umap_coordinates.csv` (9) | `FigureS8A_umap_10x_benchmark_datasets.*`, `FigureS8B_umap_PDX_datasets.*`, `Figure_S8.*` | data missing (UMAP coordinates) |
+| S8 | A, B | `plot_figureS8_umap_multiplets.R` | `<dataset>_GRCm39_multiplet_calls.csv` (9), `<dataset>_GRCm39_umap_coordinates.csv` (9) | `FigureS8A_umap_10x_benchmark_datasets.*`, `FigureS8B_umap_PDX_datasets.*`, `Figure_S8.*` | reproduced |
 | S9 | A, C | `plot_figureS9AC_tsne_human_mouse_by_condition.R` | `PDAC_PDX_tsne_human_cells.csv`, `PDAC_PDX_tsne_mouse_cells.csv` | `FigureS9A_tsne_human_by_condition.*`, `FigureS9C_tsne_mouse_by_condition.*` | reproduced |
 | S9 | B, D | `plot_figureS9BD_celltype_composition_barplots.R` | `PDAC_PDX_celltype_composition_{human,mouse}.csv` | `FigureS9B_barplot_composition_human.*`, `FigureS9D_barplot_composition_mouse.*` | reproduced |
 | S10 | A, B | `plot_figureS10AB_venn_upset_multiplet_callers.R` | `PDAC_PDX_multiplets_{10x,multipletR,Scrublet}.csv` | `FigureS10A_venn_multiplet_callers.*`, `FigureS10B_upset_multiplet_callers.*`, `FigureS10AB_multiplet_overlap_counts.csv` | reproduced |
@@ -103,10 +103,10 @@ included but an input could not be found; **code missing** = no plotting code wa
 | S10 | D | `plot_figureS10D_hallmark_enrichment_barplot.R` | `PDAC_PDX_mouse_hallmark_enrichment.xlsx` | `FigureS10D_hallmark_enrichment_up_sig_up_fc.*` | reproduced |
 | S11 | A–D | `plot_figureS11_delta_scatterplots_10x_scrublet.R` | `Figure4/data/SuppTableS10_DE_human_all_cells.xlsx`, `Figure4/data/SuppTableS12_DE_mouse_all_cells.xlsx` | `FigureS11{A,B,C,D}_delta_scatter_*.*`, `FigureS11_delta_scatter_summary.csv` | reproduced |
 | A1 | A, B | `plot_figureA1A_pipeline_schematic.R`, `plot_figureA1B_dataset_settings.R` | none | `FigureA1A_pipeline_schematic.*`, `FigureA1B_dataset_settings.*` | reproduced |
-| A1 | C | `plot_figureA1C_example_datasets.R` | `synthetic_3p_v31_*_seed1_calls_per_barcode.csv` (3), `synthetic_3p_v31_seed1_multipletR_windows.csv` | `FigureA1C_scatter_*.*`, `FigureA1C_legend.*`, `FigureA1C_preview_row.png` | data missing (synthetic results) |
-| A2 | A–C | `plot_figureA2_multiplet_density_by_band.R` | `synthetic_3p_v31_human50_mult5_seed1_calls_per_barcode.csv` | `FigureA2A_scatter_bands.*`, `FigureA2B_density_by_band.*`, `FigureA2C_density_all_multiplets.*`, `FigureA2_band_counts.csv` | data missing (synthetic results) |
-| A3 | A, B | `plot_figureA3AB_recall_by_setting_and_band.R` | `synthetic_sweep_summary_by_setting.csv`, `synthetic_recall_by_mouse_band.csv` | `FigureA3A_recall_by_setting.*`, `FigureA3B_recall_by_mouse_band.*` | data missing (synthetic results) |
-| A3 | C | `plot_figureA3C_callers_precision_recall.R` | `synthetic_callers_scores_by_dataset.csv` | `FigureA3C_callers_precision_recall.*`, `FigureA3C_callers_precision_recall_summary.csv` | data missing (synthetic results) |
+| A1 | C | `plot_figureA1C_example_datasets.R` | `synthetic_3p_v31_*_seed1_calls_per_barcode.csv` (3), `synthetic_3p_v31_seed1_multipletR_windows.csv` | `FigureA1C_scatter_*.*`, `FigureA1C_legend.*`, `FigureA1C_preview_row.png` | reproduced |
+| A2 | A–C | `plot_figureA2_multiplet_density_by_band.R` | `synthetic_3p_v31_human50_mult5_seed1_calls_per_barcode.csv` | `FigureA2A_scatter_bands.*`, `FigureA2B_density_by_band.*`, `FigureA2C_density_all_multiplets.*`, `FigureA2_band_counts.csv` | reproduced |
+| A3 | A, B | `plot_figureA3AB_recall_by_setting_and_band.R` | `synthetic_sweep_summary_by_setting.csv`, `synthetic_recall_by_mouse_band.csv` | `FigureA3A_recall_by_setting.*`, `FigureA3B_recall_by_mouse_band.*` | reproduced |
+| A3 | C | `plot_figureA3C_callers_precision_recall.R` | `synthetic_callers_scores_by_dataset.csv` | `FigureA3C_callers_precision_recall.*`, `FigureA3C_callers_precision_recall_summary.csv` | reproduced |
 | Tables | S1–S9, S14, Appendix A, C | `SupplementaryTables/render_supplementary_tables.R` | `SupplementaryTables/data/*.csv` | `Supplementary_Tables.docx`, `.html` | reproduced |
 | Tables | S10–S13 | none | Excel workbooks from the journal's website | — | not included (size) |
 
@@ -353,8 +353,8 @@ all nine datasets (157, 327, 268, 995, 59, 358, 172, 72, 50).
 
 | Panel | What it shows | Input (`FigureS2/data/`) |
 |---|---|---|
-| A | VCU-PC-065 aligned to GRCh38 + mm10: total reads vs % mm10 reads per barcode; multiplets in red for 10x (Cell Ranger), scds, scDblFinder, DoubletDetection (unclassified in blue), Solo (threshold 0.7) and Scrublet (seed 42); dashed lines at 30, 50 and 70% | `VCU-PC-065_mm10_barcode_reads_and_calls.csv`, `VCU-PC-065_mm10_demuxafy_solo_calls.csv` (not included) |
-| B | The same for VCU-PC-065 aligned to GRCh38 + GRCm39 | `VCU-PC-065_GRCm39_barcode_reads_and_calls.csv`, `VCU-PC-065_GRCm39_demuxafy_solo_calls.csv` (not included) |
+| A | VCU-PC-065 aligned to GRCh38 + mm10: total reads vs % mm10 reads per barcode; multiplets in red for 10x (Cell Ranger), scds, scDblFinder, DoubletDetection (unclassified in blue), Solo (threshold 0.7) and Scrublet (seed 42); dashed lines at 30, 50 and 70% | `VCU-PC-065_mm10_barcode_reads_and_calls.csv`, `VCU-PC-065_mm10_demuxafy_solo_calls.csv` |
+| B | The same for VCU-PC-065 aligned to GRCh38 + GRCm39 | `VCU-PC-065_GRCm39_barcode_reads_and_calls.csv`, `VCU-PC-065_GRCm39_demuxafy_solo_calls.csv` |
 | C | Scrublet multiplets in the other eight datasets aligned to GRCm39 (5k_hgmm_3p, 10k_hgmm_3p_gemx, hgmm_6k, hgmm_12k, VCU-PC-067, VCU-CO-063, VCU-BC-037, VCU-BC-074), 2 × 4 grid | `<dataset>_GRCm39_barcode_reads_and_calls.csv` (8 files) |
 
 **Data.**
@@ -375,16 +375,15 @@ all nine datasets (157, 327, 268, 995, 59, 358, 172, 72, 50).
   <!-- Original data: multipletR.dev repository, manuscript/supplementary/figures_suppl/figures/SUPP_FIG_S2/Table_merged_mm10_GRCm39.csv -->
   <!-- Produced by: the merged-table section of Gamze/07_vcu_pdx_inhouse/04_figures_tables/02_make_supplementary_figure_png.R, from
        all18_6panel_summary_CR10_seed42.csv written by 01_make_6panel_all18_CR10_seed42.R -->
-
-**Missing.** Panels A and B need the per-barcode calls of scds, scDblFinder and DoubletDetection (Demuxafy
-3.0.0) and of Solo for VCU-PC-065 aligned to mm10 and to GRCm39; they were not found outside the computing
-cluster. To draw A and B, add `data/VCU-PC-065_mm10_demuxafy_solo_calls.csv` and
-`data/VCU-PC-065_GRCm39_demuxafy_solo_calls.csv` (about 7,700 rows each) with columns `barcode`,
-`scds_DropletType`, `scDblFinder_DropletType`, `DoubletDetection_DropletType` (`doublet` or `singlet`; anything
-else counts as unclassified), `solo_score` and `solo_call_07` (`Doublet` or `Singlet`), taken from the Demuxafy
-output `VCU-PC-065_<reference>_combined_results.tsv` (rename `Barcode` to `barcode`) and the Solo output
-`solo_doublets_singlets.tsv`. Expected counts (scds / scDblFinder / DoubletDetection / Solo): mm10 1,588 / 673 /
-76 / 928; GRCm39 1,617 / 714 / 77 / 843.
+- `VCU-PC-065_{mm10,GRCm39}_demuxafy_solo_calls.csv` (7,779 and 7,646 rows): `barcode`,
+  `scds_DropletType`, `scDblFinder_DropletType`, `DoubletDetection_DropletType` (`doublet` or `singlet`; anything
+  else counts as unclassified), `solo_score` and `solo_call_07` (`Doublet` or `Singlet`), from the Demuxafy 3.0.0
+  output `VCU-PC-065_<reference>_combined_results.tsv` and the Solo output `solo_doublets_singlets.tsv`. Doublets
+  (scds / scDblFinder / DoubletDetection / Solo): mm10 1,588 / 673 / 76 / 928; GRCm39 1,617 / 714 / 77 / 843, as in
+  the published figure. Exported on the computing cluster by `data_export/export_cluster_S2_S8_data.R`, which
+  checks these counts (see `data_export/`).
+<!-- Original data (cluster): GB_scripts/Demuxafy_March_2026/Demuxafy_CR10/VCU-PC-065_<reference>_combined/VCU-PC-065_<reference>_combined_results.tsv
+     and VCU-PC-065_<reference>_solo/solo_doublets_singlets.tsv -->
 <!-- Produced by: Gamze/07_vcu_pdx_inhouse/02_multiplet_calling/01_submit_demuxafy_4methods_CR10.sh,
      02_submit_solo_all_CR10_cpu.sh + 02a_run_solo_CR10_cpu.slurm, 03_run_make_solo_calls_CR10.sh + 03a_make_solo_calls.py -->
 
@@ -533,7 +532,7 @@ datasets.
 
 | Panel | What it shows | Input (`FigureS8/data/`) |
 |---|---|---|
-| A | 10x benchmark datasets (5k_hgmm_3p, 10k_hgmm_3p_gemx, hgmm_6k, hgmm_12k): for each, three UMAPs of all Cell Ranger barcodes with the multiplets of 10x, Scrublet or multipletR in red | `<dataset>_GRCm39_multiplet_calls.csv`, `<dataset>_GRCm39_umap_coordinates.csv` (not included) |
+| A | 10x benchmark datasets (5k_hgmm_3p, 10k_hgmm_3p_gemx, hgmm_6k, hgmm_12k): for each, three UMAPs of all Cell Ranger barcodes with the multiplets of 10x, Scrublet or multipletR in red | `<dataset>_GRCm39_multiplet_calls.csv`, `<dataset>_GRCm39_umap_coordinates.csv` |
 | B | PDX datasets (VCU-BC-037, VCU-BC-074, VCU-CO-063, VCU-PC-065, VCU-PC-067), same layout | same |
 
 **Data.** `<dataset>_GRCm39_multiplet_calls.csv` (9 files): one row per barcode of the Cell Ranger v10 filtered
@@ -547,14 +546,17 @@ barcode with the `FigureS2/data` tables.
 <!-- Produced by: no script in the multipletR.dev repository writes these files; the multipletR counts equal those computed by
      alexandra_gerveni/FUNCTIONS_MANUSCRIPT/Derived.R (find_adaptive_thresholds_3t()) from the results_scrublet_CR10_seed42 tables. -->
 
-**Missing.** The UMAP coordinates, which were not found outside the computing cluster. They are the 2-D
-embedding of all barcodes in the Seurat objects `umap_out/<dataset>_umap.rds` made by
-`Gamze/07_vcu_pdx_inhouse/03_objects_umaps/02_make_multiplet_umaps_CR10_GRCm39.R` (Cell Ranger v10 filtered
-matrix without cell filtering; LogNormalize, 2,000 variable genes, ScaleData, PCA with 50 PCs, RunUMAP on PCs
-1–20, seed 42). To draw the figure, export each object in cell order with
-`write.csv(data.frame(barcode = colnames(obj), Embeddings(obj, "umap")), "<dataset>_GRCm39_umap_coordinates.csv", row.names = FALSE)`
-(columns `barcode`, `umap_1`, `umap_2`; about 77,000 rows in total, 3–4 MB) into `FigureS8/data/`. The Seurat
-processing is analysis code and is not included.
+`<dataset>_GRCm39_umap_coordinates.csv` (9 files, 77,368 rows in total): `barcode`, `umap_1`, `umap_2`, the 2-D
+embedding of all barcodes in the Seurat objects `umap_out/<dataset>_umap.rds` (Cell Ranger v10 filtered matrix
+without cell filtering; LogNormalize, 2,000 variable genes, ScaleData, PCA with 50 PCs, RunUMAP with seed 42 on
+PCs 1–20, or PCs 1–30 for VCU-PC-067), in cell order. The PCs and seed were read from each saved object and are
+listed in `data_export/FigureS8_umap_settings.csv`. Every barcode matches the multiplet-call tables one to one.
+Exported on the computing cluster by `data_export/export_cluster_S2_S8_data.R`.
+<!-- Original data (cluster): GB_scripts/Demuxafy_March_2026/make_umaps/umap_out/<dataset>_umap.rds -->
+<!-- Produced by: Gamze/07_vcu_pdx_inhouse/03_objects_umaps/02_make_multiplet_umaps_CR10_GRCm39.R (DIMS_PER_SAMPLE: 20, and 30
+     for VCU-PC-067). -->
+
+**Missing.** Nothing needed for plotting. The Seurat processing is analysis code and is not included.
 
 ## Supplementary Figure S9. Cell types and their proportions in the PDAC PDX data, control vs gemcitabine
 
@@ -752,12 +754,12 @@ chemistry, each scored for multipletR 0.99.9 (package defaults) and for the 10x 
 |---|---|---|
 | A | How each synthetic dataset is made and scored (flowchart drawn with ggplot2 boxes, text and arrows) | none |
 | B | Droplets per class (human singlets, mouse singlets, multiplets) in one 3′ v3.1 dataset (N = 10,000) for the 10 settings: cell mix 5–95% human singlets at 5% multiplets; 2, 10, 20% multiplets at 50% human singlets | none (N and the settings are typed in the script, as in the generator) |
-| C | Three example datasets (3′ v3.1, seed 1): % mouse UMIs vs total UMIs, true labels, multipletR called/missed, starting window, final window, 10x rule cut-off | `synthetic_3p_v31_human{50,95}_mult{5,20}_seed1_calls_per_barcode.csv` (3 files), `synthetic_3p_v31_seed1_multipletR_windows.csv` (not included) |
+| C | Three example datasets (3′ v3.1, seed 1): % mouse UMIs vs total UMIs, true labels, multipletR called/missed, starting window, final window, 10x rule cut-off | `synthetic_3p_v31_human{50,95}_mult{5,20}_seed1_calls_per_barcode.csv` (3 files), `synthetic_3p_v31_seed1_multipletR_windows.csv` |
 
 Panel letters and the layout were added in Illustrator; the scripts write one SVG and a 600 dpi PNG
 per panel. The panel C script prints the number of multiplets each method called (given in the caption).
 
-**Data.** Not included (see Missing).
+**Data.** Exported by `data_export/export_appendixA_synthetic_data.R` (see `data_export/`).
 - `synthetic_3p_v31_human50_mult5_seed1_calls_per_barcode.csv`, `..._human50_mult20_seed1_...`,
   `..._human95_mult5_seed1_...`: one row per droplet (10,000; about 0.5 MB each): `barcode`, `GRCh38` (human
   UMIs), `GRCm39` (mouse UMIs), `pct_human`, `truth` (human / mouse / multiplet), `tenx` (10x rule call),
@@ -765,21 +767,20 @@ per panel. The panel C script prints the number of multiplets each method called
   <!-- Original data: <pilot>/v3/sim/3p_v31/3p_v31_hm5_sh50_n10000_thin_seed1/calls_per_barcode.csv,
        .../3p_v31_hm20_sh50_n10000_thin_seed1/calls_per_barcode.csv, .../3p_v31_hm5_sh95_n10000_thin_seed1/calls_per_barcode.csv,
        where <pilot> is the "GB Effort Nov 20 2026 synthetic pilot" folder outside the repository
-       (Gamze/synthetic_multiplets/README.md). Not available where this repository was assembled. -->
+       (Gamze/synthetic_multiplets/README.md); copied unchanged. -->
   <!-- Produced by: Gamze/synthetic_multiplets/generator/sweep_v3.R (sources simulate_hm_doublets.R; 10x h5 inputs from
        download_10x_pbmc.R; orthologs_babelgene_mouse.csv; multipletR 0.99.9 detect_multiplets() with defaults; tenx_rule()) -->
 - `synthetic_3p_v31_seed1_multipletR_windows.csv`: multipletR's starting and final window per dataset, two rows
   per dataset: `dataset` (e.g. 3p_v31_hm5_sh50_n10000_thin_seed1), `window` (start / final), `pct_mouse_low` (T2),
   `pct_mouse_high` (T1), `total_umi_low` (T3), `total_umi_high`, `droplets_inside`, at full precision. For the
   first dataset the window expanded from 30–70% to 16–84% mouse and its total-UMI floor dropped from 3,044 to 78.
-  <!-- Produced by: not saved in the original workflow; computed inside supp_fig_sa_scatters.R (pkg_windows()) with
-       multipletR 0.99.9 multipletR:::find_adaptive_thresholds_3t() and the detect_multiplets() defaults -->
+  <!-- Produced by: data_export/export_appendixA_synthetic_data.R, with multipletR 0.99.9 (commit a3af58a)
+       find_adaptive_thresholds_3t() and the detect_multiplets() defaults, as in supp_fig_sa_scatters.R (pkg_windows());
+       the export stops unless each final window reproduces the stored multipletR calls exactly. -->
 
-**Missing.** The per-droplet results of the three example datasets and multipletR's windows; they were
-not available where this repository was assembled. Panels A and B need no data and are reproduced. To
-make the panel C inputs, run the generator and sweep (`Gamze/synthetic_multiplets/generator/download_10x_pbmc.R`,
-then `sweep_v3.R`, with multipletR 0.99.9), then run `find_adaptive_thresholds_3t()` with the
-`detect_multiplets()` defaults on the three datasets to export their windows.
+**Missing.** Nothing needed for plotting. The synthetic data generation (`sweep_v3.R`) is analysis code
+and is not included; the full set of synthetic datasets is on the lab Google Drive (MultipletR_WorkingDir ›
+GB Effort Nov 20 2026 synthetic pilot › v3), available on request.
 
 ## Appendix Figure A2. Binned analysis of ground-truth multiplet read distributions
 
@@ -794,21 +795,21 @@ then `sweep_v3.R`, with multipletR 0.99.9), then run `find_adaptive_thresholds_3
 
 | Panel | What it shows | Input (`FigureA2/data/`) |
 |---|---|---|
-| A | % mouse UMIs vs total UMIs (cut at 25,000) with true labels; lines at the band edges, 30–70% shaded | `synthetic_3p_v31_human50_mult5_seed1_calls_per_barcode.csv` (not included) |
+| A | % mouse UMIs vs total UMIs (cut at 25,000) with true labels; lines at the band edges, 30–70% shaded | `synthetic_3p_v31_human50_mult5_seed1_calls_per_barcode.csv` |
 | B | True multiplets: density of ln(UMIs) per genome (human, mouse), one row per symmetric band (30–70%, 20–30/70–80%, 10–20/80–90%, 5–10/90–95%) | same |
 | C | The same density for all 500 true multiplets | same |
 
 Panel letters and the layout were added in Illustrator.
 
-**Data.** Not included (see Missing). `synthetic_3p_v31_human50_mult5_seed1_calls_per_barcode.csv`: the
+**Data.** `synthetic_3p_v31_human50_mult5_seed1_calls_per_barcode.csv`: the
 dataset 3′ v3.1, 50% human singlets, 5% multiplets, seed 1 (the same file as Appendix Figure A1 C,
 dataset 1). The script uses `barcode`, `GRCh38`, `GRCm39` and `truth`.
 <!-- Original data: <pilot>/v3/sim/3p_v31/3p_v31_hm5_sh50_n10000_thin_seed1/calls_per_barcode.csv (<pilot> = the
-     "GB Effort Nov 20 2026 synthetic pilot" folder outside the repository). -->
+     "GB Effort Nov 20 2026 synthetic pilot" folder outside the repository); copied unchanged by
+     data_export/export_appendixA_synthetic_data.R. -->
 <!-- Produced by: Gamze/synthetic_multiplets/generator/sweep_v3.R (sources simulate_hm_doublets.R) -->
 
-**Missing.** The per-droplet table of the example dataset (see Appendix Figure A1); its truth labels
-and UMI counts come from the synthetic generator (`sweep_v3.R`, seed 1) and do not depend on multipletR.
+**Missing.** Nothing needed for plotting (see Appendix Figure A1 for the synthetic data generation).
 
 ## Appendix Figure A3. Precision and recall of multipletR, the 10x rule and transcriptome-based callers on synthetic multiplets
 
@@ -824,14 +825,14 @@ and UMI counts come from the synthetic generator (`sweep_v3.R`, seed 1) and do n
 
 | Panel | What it shows | Input (`FigureA3/data/`) |
 |---|---|---|
-| A | Recall of multipletR and the 10x rule in every setting, mean ± SD over 10 seeds, 3′ v3.1 and 5′ GEM-X (the script stops unless precision is 1.000 everywhere) | `synthetic_sweep_summary_by_setting.csv` (not included) |
-| B | Recall by % mouse UMIs in the true multiplet (50% human singlets, 5% multiplets, seeds 1–10 pooled); numbers = true multiplets per band | `synthetic_recall_by_mouse_band.csv` (not included) |
-| C | Precision vs recall of multipletR, the 10x rule, scDblFinder, scds, DoubletDetection, Scrublet and Solo on 18 datasets (15/50/85% human singlets, 5% multiplets, seeds 1–3); mean ± SD over the 9 datasets per chemistry | `synthetic_callers_scores_by_dataset.csv` (not included) |
+| A | Recall of multipletR and the 10x rule in every setting, mean ± SD over 10 seeds, 3′ v3.1 and 5′ GEM-X (the script stops unless precision is 1.000 everywhere) | `synthetic_sweep_summary_by_setting.csv` |
+| B | Recall by % mouse UMIs in the true multiplet (50% human singlets, 5% multiplets, seeds 1–10 pooled); numbers = true multiplets per band | `synthetic_recall_by_mouse_band.csv` |
+| C | Precision vs recall of multipletR, the 10x rule, scDblFinder, scds, DoubletDetection, Scrublet and Solo on 18 datasets (15/50/85% human singlets, 5% multiplets, seeds 1–3); mean ± SD over the 9 datasets per chemistry | `synthetic_callers_scores_by_dataset.csv` |
 
-Panel letters and the layout were added in Illustrator. `FigureA3_published.png` shows panels A and B
-only; panel C (described in the caption) was added on 2026-12-16, after that PNG was exported.
+Panel letters and the layout were added in Illustrator. `FigureA3_published.png` is the published figure
+with panels A–C (replaced on 2026-12-19; the earlier copy showed panels A and B only).
 
-**Data.** Not included (see Missing).
+**Data.** Copied unchanged by `data_export/export_appendixA_synthetic_data.R` (see `data_export/`).
 - `synthetic_sweep_summary_by_setting.csv`: one row per chemistry (`pair`), setting (`human_pct`, `rate`),
   thinning (`thin`) and `method` (44 rows): `n_runs`, `n_errors`, and mean and SD over seeds of precision,
   recall, F1, MCC, FP and FN. Panel A uses the rows with `thin == TRUE`.
@@ -851,9 +852,8 @@ only; panel C (described in the caption) was added on 2026-12-16, after that PNG
        run_scrublet_one_seed42.py, make_solo_calls.py) on the matrices of 07a_make_callers_input_v3_mac.R, and the multipletR
        and 10x calls in calls_per_barcode.csv (sweep_v3.R) -->
 
-**Missing.** The three result tables (under 20 KB each), which were not available where this repository
-was assembled. They come from the synthetic sweep (`sweep_v3.R`, `bands_r2_3.R`) and from the doublet
-caller runs and scoring (`Gamze/synthetic_multiplets/callers_v3/`), which are analysis code.
+**Missing.** Nothing needed for plotting. The synthetic sweep (`sweep_v3.R`, `bands_r2_3.R`) and the doublet
+caller runs and scoring (`Gamze/synthetic_multiplets/callers_v3/`) are analysis code and are not included.
 
 ---
 
@@ -882,7 +882,7 @@ follow an older table numbering (e.g., `make_supp_table_S5()` formats Table S7).
 | S8 | Agreement between 10x, Scrublet and multipletR | `TableS8_method_agreement.csv` | `make_supp_table_agreement()` | code not found |
 | S9 | Distribution quality of each method's multiplets | `TableS9_distribution_quality.csv` | `make_supp_table_S6()` | `Derived.R`, section "SUPP TABLE S6" |
 | S10–S13 | Differential expression before and after multiplet removal | not here; see below | none | see below |
-| S14 | Order and stopping-parameter sensitivity on synthetic multiplets | `TableS14_synthetic_sensitivity.csv` | `make_supp_table_synth_sensitivity()` | `sensitivity_order_params_v3.R` on the 18 synthetic datasets; its `summary.csv` reformatted by hand |
+| S14 | Order and stopping-parameter sensitivity on synthetic multiplets | `TableS14_synthetic_sensitivity.csv` | `make_supp_table_synth_sensitivity()` | `sensitivity_order_params_v3.R` on the 18 synthetic datasets; its summary (`TableS14_source_sensitivity_summary.csv`) is turned into the table by `make_tableS14_synthetic_sensitivity.R` |
 | Appendix A | Source datasets of the synthetic multiplets | `AppendixA_source_datasets.csv`, `AppendixA_source_dataset_links.csv` | `make_appendix_table_source_data()` | typed in the supplement |
 | Appendix C | Code map for the main figures (multipletR.dev paths) | `AppendixC_main_figure_code_map.csv` | `make_appendix_code_map()` | typed in the supplement |
 
@@ -896,8 +896,9 @@ follow an older table numbering (e.g., `make_supp_table_S5()` formats Table S7).
      S2-S4) and writes *_TEST.csv copies of the tables. Tables S5, S6 and S8 were added in commit 7441c89 (2026-12-06) without
      generating code. Table S14: Gamze/synthetic_multiplets/sensitivity_v3/sensitivity_order_params_v3.R (multipletR 0.99.9; six
      update orders, overlap drop 5/10/15/20, mode difference 0.5/0.9/1.3/2.0, patience 1/2/3/5, one at a time) on the 18 v3
-     synthetic datasets of Appendix A; its summary.csv was reformatted by hand (columns setting, value, precision =
-     min_precision, mean_recall, rounded to 3 decimals). -->
+     synthetic datasets of Appendix A; its summary.csv is copied as data/TableS14_source_sensitivity_summary.csv and
+     SupplementaryTables/make_tableS14_synthetic_sensitivity.R builds the table from it (columns setting, value,
+     precision = min_precision, mean_recall, rounded to 3 decimals); its output is identical to the published table. -->
 
 **Missing.**
 - The code that computed Tables S5 (stopping parameters), S6 (update order) and S8 (agreement). S5 and
@@ -920,3 +921,28 @@ control, for all cells and after removing the 10x, multipletR or Scrublet multip
      supp_table_S11_Differential_human.xlsx, supp_table_S12_Differential_bulk_mouse.xlsx, supp_table_S13_Differential_mouse.xlsx -->
 <!-- Produced by: S10 and S12, Gamze/PDAC_figures_CR_outs_etc/05_Delta_scatterplot_v2.Rmd (results/05_Differential_bulk_*.xlsx);
      S11 and S13, Gamze/PDAC_figures_CR_outs_etc/03_Multiplets_and_DE.Rmd (results/03_Differential_*.xlsx). -->
+
+---
+
+# Data export scripts
+
+`data_export/` holds the two scripts that exported the inputs of Supplementary Figures S2 A–B and S8 and of
+Appendix Figures A1 C, A2 and A3 from the analysis outputs, and a manifest of each export (every file, the
+figure panel it feeds, its source, how it was made, row count and md5). They are records of how the data
+were made, not part of the plotting workflow; they read files outside this repository.
+
+| Script | Runs on | Writes | Manifest |
+|---|---|---|---|
+| `export_cluster_S2_S8_data.R` | the computing cluster, in R with SeuratObject | `FigureS2/data/VCU-PC-065_{mm10,GRCm39}_demuxafy_solo_calls.csv`, `FigureS8/data/<dataset>_GRCm39_umap_coordinates.csv` (9), `FigureS8_umap_settings.csv` | `MANIFEST_cluster_S2_S8.csv` |
+| `export_appendixA_synthetic_data.R` | a computer with the synthetic results folder and multipletR 0.99.9 | `FigureA1/data/` (3 example datasets + multipletR windows), `FigureA2/data/`, `FigureA3/data/` (3 result tables) | `MANIFEST_appendixA_synthetic.csv` |
+
+Checks built into the exports: the Demuxafy and Solo doublet counts must equal those in the published
+Figure S2, and each multipletR window must reproduce the stored multipletR calls exactly. After the export
+(2026-12-19), the scripts in FigureS2, FigureS8 and FigureA1–A3 were run on the included data and
+reproduce the published panels.
+<!-- Original code: multipletR.dev repository, Gamze/07_vcu_pdx_inhouse/04_figures_tables/06_export_for_multipletR_manuscript.R
+     and Gamze/synthetic_multiplets/export/export_appendixA_data.R (copied unchanged). -->
+
+Larger inputs (raw sequencing data, Cell Ranger outputs, the full set of synthetic datasets and the cluster
+results) are not in this repository. The synthetic datasets and the exported files are on the lab Google
+Drive (MultipletR_WorkingDir › GB Effort Nov 20 2026 synthetic pilot), available on request.
