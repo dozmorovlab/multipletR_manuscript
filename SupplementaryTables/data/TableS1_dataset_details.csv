@@ -1,0 +1,10 @@
+Source,Dataset,Full_name,Type,Total_Cells,Total_Reads,Chemistry,Expected_Total_Multiplet_Rate,URL
+10X Genomics,5k_hgmm_3p,5k 1:1 Mixture of Human HEK293T and Mouse NIH3T3 Cells,Benchmark,4936,135668800,Chromium NextGEM Single Cell 3',~3.9%,https://www.10xgenomics.com/datasets/5k-hgmm-3p-nextgem
+10X Genomics,10k_hgmm_3p,10k 1:1 Mixture of Human HEK293T and Mouse NIH3T3 Cells,Benchmark,12208,283633732,Chromium GEM-X Single Cell 3',~4.9%,https://www.10xgenomics.com/datasets/10k-hgmm-3p-gemx
+10X Genomics,hgmm_6k,6k 1:1 Mixture of Fresh Frozen Human (HEK293T) and Mouse (NIH3T3) Cells,Benchmark,7441,381992071,Chromium NextGEM Single Cell 3',~6.0%,https://www.10xgenomics.com/datasets/6-k-1-1-mixture-of-fresh-frozen-human-hek-293-t-and-mouse-nih-3-t-3-cells-2-standard-2-1-0
+10X Genomics,hgmm_12k,12k 1:1 Mixture of Fresh Frozen Human (HEK293T) and Mouse (NIH3T3) Cells,Benchmark,13977,389876649,Chromium NextGEM Single Cell 3',~11.2%,https://www.10xgenomics.com/datasets/12-k-1-1-mixture-of-fresh-frozen-human-hek-293-t-and-mouse-nih-3-t-3-cells-2-standard-2-0-1
+VCU,VCU-BC-037,Breast,Breast,9735,424535086,Chromium GEM-X Single Cell 3',~3.9%,Available upon request
+VCU,VCU-BC-074,Breast,Breast,6391,356054588,Chromium GEM-X Single Cell 3',~2.6%,Available upon request
+VCU,VCU-CO-063,Colon,Colon,8210,187539904,Chromium GEM-X Single Cell 3',~3.3%,Available upon request
+VCU,VCU-PC-065,Pancreatic,Pancreatic,7646,527413746,Chromium GEM-X Single Cell 3',~3.1%,Available upon request
+VCU,VCU-PC-067,Pancreatic,Pancreatic,6824,378714869,Chromium GEM-X Single Cell 3',~2.7%,Available upon request

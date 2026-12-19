@@ -1,0 +1,10 @@
+"Dataset","Type","d_human","d_mouse"
+"5k_hgmm_3p","10X benchmark",94.7,1.7
+"10k_hgmm_3p_gemx","10X benchmark",71.8,-93.5
+"hgmm_6k","10X benchmark",103.1,30
+"hgmm_12k","10X benchmark",64,21.1
+"VCU-PC-065","PDX",135.1,-429.2
+"VCU-PC-067","PDX",47.9,-788.1
+"VCU-CO-063","PDX",32,-174.8
+"VCU-BC-037","PDX",99.1,-216.9
+"VCU-BC-074","PDX",74.1,-525.9

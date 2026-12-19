@@ -1,0 +1,5 @@
+Chemistry,Dataset,Full_name,Species,Cell_Ranger,Cells,Median_Reads,URL
+5′ GEM-X v3,h5p,"10k Human PBMCs stained with TotalSeq-C Human TBNK Cocktail, GEM-X 5′",Human,8.0.0 / GRCh38,9761,13096,a
+5′ GEM-X v3,m5p,"5k Mouse PBMCs, GEM-X 5′",Mouse,9.0.0 / GRCm39,4725,8165,b
+3′ v3.1,h3p,"10k Human PBMCs, 3′ v3.1, Chromium Controller",Human,6.1.0 / GRCh38,11485,6125,c
+3′ v3.1,"m3p_1, m3p_2","10k Mouse PBMCs Multiplexed, 2 CMOs (Mouse 1, Mouse 2)",Mouse,6.0.0 / mm10,4598 + 5236,3936 / 3929,d

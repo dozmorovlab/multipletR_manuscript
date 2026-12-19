@@ -1,0 +1,6 @@
+"Figure","Input","Analysis","FigureCode","Combined"
+"1B–E","scrublet_percent_plot_data.csv, hgmm_12k and VCU-PC-065","Shared steps only (10x calls from gem_classification.csv)","manuscript/code/make_figure1.R (Figure1_reproduced.png, .svg)","Inkscape"
+"2A–C","scrublet_percent_plot_data.csv, hgmm_6k","alexandra_gerveni/FUNCTIONS_MANUSCRIPT/functions.R, find_adaptive_thresholds_3t() (thresholds and multiplet calls; called from make_figure2.R)","manuscript/code/make_figure2.R; panel C with make_dist_plot() (Figure2_reproduced.png, .svg, panels)","Inkscape"
+"3A–C","scrublet_percent_plot_data.csv, all nine datasets","alexandra_gerveni/FUNCTIONS_MANUSCRIPT/Derived.R (Table 1, Supplementary Tables S8 and S9, CSV)","manuscript/code/make_figure_3.R (Figure_3.png, .svg, panels)","R, no manual steps"
+"4A–B","PDAC PDX control and gemcitabine samples: filtered_feature_bc_matrix, gem_classification.csv","Gamze/02_multiplet_calling/ (multipletR and Scrublet calls, CSV); Gamze/PDAC_figures_CR_outs_etc/02_PDX_scRNAseq.Rmd (Seurat objects, RDS)","02_PDX_scRNAseq.Rmd (t-SNE plots)","Inkscape"
+"4C–D","Seurat objects (RDS) and multiplet calls (CSV) from 4A–B","Gamze/PDAC_figures_CR_outs_etc/03_Multiplets_and_DE.Rmd (differential expression, Supplementary Tables S10–S13, XLSX)","Gamze/PDAC_figures_CR_outs_etc/05_Delta_scatterplot_v2.Rmd (delta scatter plots)","Inkscape"

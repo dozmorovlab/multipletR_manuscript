@@ -1,0 +1,10 @@
+"Dataset","Type","mm10","GRCm39"
+"5k_hgmm_3p","10X benchmark",87,87
+"10k_hgmm_3p_gemx","10X benchmark",201,190
+"hgmm_6k","10X benchmark",163,163
+"hgmm_12k","10X benchmark",721,722
+"VCU-PC-065","PDX",1171,579
+"VCU-PC-067","PDX",1316,144
+"VCU-CO-063","PDX",402,125
+"VCU-BC-037","PDX",113,100
+"VCU-BC-074","PDX",910,62
