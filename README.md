@@ -5,6 +5,8 @@ multipletR manuscript: the four main figures, Supplementary Figures S1–S11, Ap
 the Supplementary Tables. Each figure has its own folder with the R script(s) that draw it, a `data/`
 folder with the inputs, and the published figure for comparison (`FigureN_published.png`).
 
+An interactive demo of the multipletR threshold expansion is available as a Shiny app: https://bb7ja8-gamze-bulut.shinyapps.io/multipletR-expansion/
+
 The scripts only plot (or, for the tables, format). They start from results tables: per-barcode read
 counts and calls, multiplet counts, t-SNE coordinates, differential expression statistics. The upstream
 analysis (alignment, multiplet calling, the multipletR algorithm, Seurat processing, differential
